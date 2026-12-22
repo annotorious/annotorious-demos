@@ -458,7 +458,7 @@ body.revealed::after {
 
 body .a9s-osd-image-layer .a9s-inner,
 body .a9s-editor .a9s-inner {
-  fill: rgba(var(--accent), 0.12);
+  fill: rgba(var(--accent), 0.06);
   stroke: rgb(var(--accent));
   stroke-width: 1.5px;
 }
@@ -482,7 +482,7 @@ body .a9s-editor .a9s-polygon-midpoint-inner {
 }
 
 body .a9s-osd-selection-layer :is(.a9s-selected-fill, .a9s-selected-point) {
-  fill: rgba(var(--accent), 0.18);
+  fill: rgba(var(--accent), 0.06);
 }
 
 body .a9s-osd-selection-layer :is(.a9s-selected-stroke, .a9s-selected-point) {

@@ -64,6 +64,15 @@ const HIDDEN_STYLE: DrawingStyle = {
   strokeOpacity: 0
 };
 
+/** Selected: outline only, a faint fill, so the label underneath stays legible **/
+const SELECTED_STYLE: DrawingStyle = {
+  fill: ACCENT,
+  fillOpacity: 0.06,
+  stroke: ACCENT,
+  strokeOpacity: 1,
+  strokeWidth: 1.5
+};
+
 /** ?autoplay: a scripted, hands-free run, for screen recordings (see autoplay.ts) **/
 const AUTOPLAY = new URLSearchParams(location.search).has('autoplay');
 
@@ -317,8 +326,8 @@ const applyStyle = (m: ViewMode) => {
   styled = m === 'map' ? 'hidden' : 'shown';
 
   annotator.setStyle(styled === 'hidden'
-    ? (_, state) => state.hovered ? HOVER_STYLE : HIDDEN_STYLE
-    : (_, state) => state.hovered ? SHOWN_HOVER_STYLE : SHOWN_STYLE);
+    ? (_, state) => state.selected ? SELECTED_STYLE : state.hovered ? HOVER_STYLE : HIDDEN_STYLE
+    : (_, state) => state.selected ? SELECTED_STYLE : state.hovered ? SHOWN_HOVER_STYLE : SHOWN_STYLE);
 }
 
 const modeButtons = Array.from(viewMode.querySelectorAll<HTMLButtonElement>('button[data-mode]'));
