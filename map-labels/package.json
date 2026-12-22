@@ -1,0 +1,26 @@
+{
+  "name": "@annotorious/demo-rumsey",
+  "description": "Annotorious demo: 115,956 place names on Josef Scheda's 1856 General-Karte des Oesterreichischen Kaiserstaates",
+  "author": "Rainer Simon",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data": "npm run convert-dataset --workspace=@annotorious/plugin-broadcast-sync -- --out ../demo-rumsey/public/data"
+  },
+  "dependencies": {
+    "@annotorious/core": "file:../../annotorious/packages/annotorious-core",
+    "@annotorious/core-image": "file:../../annotorious/packages/annotorious-core-image",
+    "@annotorious/openseadragon": "file:../../annotorious/packages/annotorious-image-openseadragon",
+    "@fontsource/cormorant": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "openseadragon": "^6.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,524 @@
+:root {
+  /* The one accent, for the pulse, hover and editor */
+  --accent: 255, 46, 160; /* Neon pink */
+  --ink: #fff;
+  --halo:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 6px rgba(0, 0, 0, 0.9),
+    0 0 14px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(0, 0, 0, 0.7);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  transition: opacity 500ms ease;
+  color: var(--ink);
+  font-family: 'Cormorant', Garamond, 'Times New Roman', serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 500;
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.35;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms;
+}
+
+a:hover {
+  border-bottom-color: currentColor;
+}
+
+#viewer {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+/* OpenSeadragon's canvas is focusable (for keyboard navigation): no focus ring */
+#viewer,
+#viewer *,
+#viewer:focus,
+#viewer *:focus,
+#viewer *:focus-visible {
+  outline: none !important;
+}
+
+/** Veil: loading, then the hint, then lifted **/
+
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  cursor: default;
+  transition:
+    background-color 1400ms ease,
+    opacity 700ms ease-out,
+    backdrop-filter 700ms ease-out;
+}
+
+/* Loaded: the mask lightens a little, the hint takes over from the progress */
+#veil.ready {
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+#veil.lifted {
+  opacity: 0;
+  backdrop-filter: blur(0);
+  pointer-events: none;
+}
+
+#progress,
+#hint {
+  grid-area: 1 / 1;
+  text-align: center;
+  text-shadow: var(--halo);
+}
+
+#progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 700ms ease;
+}
+
+#veil.ready #progress {
+  opacity: 0;
+}
+
+/* Jost, a geometric sans in the spirit of Futura: the classic modernist 
+   counterpart to a Garamond-style serif */
+#progress .status,
+#progress .count {
+  font-family: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+#progress .status {
+  margin: 0 0 10px;
+}
+
+#progress .bar {
+  width: min(260px, 60vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+#progress .fill {
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+#progress .count {
+  margin: 7px 0 0;
+  color: rgba(255, 255, 255, 0.6); /* As "scroll to start" */
+  font-size: 13px;
+}
+
+/* Equal-width digits: the line stays put while counting, and is only ever 
+   re-centered when the number gains a digit */
+#count {
+  font-variant-numeric: tabular-nums;
+}
+
+#progress.failed .bar,
+#progress.failed .status {
+  display: none;
+}
+
+#hint {
+  margin: 0;
+  max-width: calc(100vw - 48px);
+  font-size: 24px;
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity 1100ms ease 450ms;
+}
+
+#veil.ready #hint {
+  opacity: 1;
+}
+
+#hint .note {
+  display: block;
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#hint .touch {
+  display: none;
+}
+
+@media (hover: none) {
+  #hint .pointer { display: none; }
+  #hint .touch { display: inline; }
+}
+
+@keyframes breathe {
+  50% { opacity: 0.55; }
+}
+
+#veil.ready #hint .note {
+  animation: breathe 2600ms ease-in-out 1800ms infinite;
+}
+
+/** View mode control: top right, once the map is revealed **/
+
+#view-mode {
+  position: fixed;
+  z-index: 20;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1400ms ease;
+}
+
+body.revealed #view-mode {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#view-mode button {
+  padding: 7px 13px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.6);
+  font-family: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+#view-mode button:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+#view-mode button[aria-checked="true"] {
+  color: #fff;
+  background: #000;
+}
+
+#view-mode button:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px) {
+  #view-mode { top: 14px; right: 14px; }
+  #view-mode button { padding: 7px 9px 8px; font-size: 12px; }
+}
+
+/* "Annotations only": the map fades out */
+#viewer canvas.hidden {
+  opacity: 0;
+}
+
+#viewer > * > canvas,
+#viewer canvas {
+  transition: opacity 600ms ease;
+}
+
+/** Caption: only once the map is revealed **/
+
+#caption {
+  position: fixed;
+  z-index: 20;
+  left: 30px;
+  bottom: 30px;
+  max-width: min(40em, calc(100vw - 40px));
+  margin: 0;
+  text-shadow: var(--halo);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+
+body.revealed #caption {
+  opacity: 1;
+}
+
+/* A soft shade in the corner behind the caption: no box, just darker map */
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 4; /* Above the map, below the hover label */
+  width: min(1000px, 100vw);
+  height: min(560px, 70vh);
+  background: radial-gradient(ellipse at 0% 100%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 40%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+
+body.revealed::after {
+  opacity: 1;
+}
+
+#caption h1 {
+  margin: 0 0 6px 0;
+  max-width: 15em;
+  font-size: 54px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+#caption .source {
+  margin: 0 4px;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+
+#caption a {
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+#caption a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Small screens: everything shrinks */
+@media (max-width: 640px) {
+  #caption { left: 18px; bottom: 16px; max-width: calc(100vw - 36px); }
+  #caption h1 { font-size: 30px; margin-bottom: 6px; }
+  #caption .source { font-size: 16px; }
+  #hint { font-size: 19px; }
+}
+
+/** Place name tooltip **/
+
+#label {
+  --caret-x: 50%;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  padding: 8px 13px 9px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  color: #000;
+  font-family: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  will-change: transform;
+}
+
+#label.visible {
+  opacity: 1;
+}
+
+/* Caret: a small rotated square, pointing at the annotation's center */
+#label::after {
+  content: '';
+  position: absolute;
+  left: clamp(10px, var(--caret-x), calc(100% - 10px));
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+#label.below::after {
+  top: -4px;
+  bottom: auto;
+}
+
+/** The reveal: annotations pulse while the map dims, a crossfade there and back **/
+
+:root {
+  --pulse-duration: 4600ms;  /* 1600ms in (to 35%), 600ms hold (to 48%), 2400ms out */
+  --map-dimmed: 0.12;        /* Map opacity at the peak of the pulse */
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+}
+
+.revealing {
+  animation: reveal var(--pulse-duration) forwards;
+}
+
+.dimming {
+  animation: dim var(--pulse-duration) forwards;
+}
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    filter: drop-shadow(0 0 3px rgba(var(--accent), 0.7));
+    animation-timing-function: var(--ease-in);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  48% {
+    opacity: 1;
+    animation-timing-function: var(--ease-out);
+  }
+
+  100% {
+    opacity: 0;
+    filter: drop-shadow(0 0 3px rgba(var(--accent), 0.7));
+  }
+}
+
+/* The exact inverse, so the two always add up to a crossfade */
+@keyframes dim {
+  0% {
+    opacity: 1;
+    animation-timing-function: var(--ease-in);
+  }
+
+  35% {
+    opacity: var(--map-dimmed);
+  }
+
+  48% {
+    opacity: var(--map-dimmed);
+    animation-timing-function: var(--ease-out);
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/** Editor, restyled to the accent **/
+
+body .a9s-osd-image-layer .a9s-inner,
+body .a9s-editor .a9s-inner {
+  fill: rgba(var(--accent), 0.12);
+  stroke: rgb(var(--accent));
+  stroke-width: 1.5px;
+}
+
+body .a9s-editor .a9s-outer {
+  stroke: rgba(0, 0, 0, 0.55);
+}
+
+body .a9s-editor .a9s-handle-dot {
+  fill: #f3f8ff;
+  stroke: rgba(0, 0, 0, 0.5);
+}
+
+body .a9s-editor .a9s-handle-dot.selected {
+  fill: rgb(var(--accent));
+}
+
+body .a9s-editor .a9s-polygon-midpoint-inner {
+  fill: rgba(var(--accent), 0.5);
+  stroke: #f3f8ff;
+}
+
+body .a9s-osd-selection-layer :is(.a9s-selected-fill, .a9s-selected-point) {
+  fill: rgba(var(--accent), 0.18);
+}
+
+body .a9s-osd-selection-layer :is(.a9s-selected-stroke, .a9s-selected-point) {
+  stroke: rgb(var(--accent));
+}
+
+body .a9s-osd-selection-layer .a9s-union-fg {
+  fill: rgba(var(--accent), 0.1);
+  stroke: rgb(var(--accent));
+}
+
+/** Autoplay (?autoplay): no mouse cursor, a stand-in pointer instead **/
+
+body.autoplay,
+body.autoplay * {
+  cursor: none !important;
+}
+
+.autoplay-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  /* The arrow's tip sits at the element's origin: (5.5, 3.2) in a 24-unit 
+     viewBox, drawn at 26px */
+  margin: -3.5px 0 0 -6px;
+  line-height: 0;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  transition: opacity 500ms ease;
+  will-change: transform;
+}
+
+.autoplay-pointer.visible {
+  opacity: 1;
+}
+
+/* Pressed: the arrow dips slightly, toward its tip */
+.autoplay-pointer svg {
+  transform-origin: 6px 3.5px;
+  transition: transform 120ms ease;
+}
+
+.autoplay-pointer.pressed svg {
+  transform: scale(0.86);
+}

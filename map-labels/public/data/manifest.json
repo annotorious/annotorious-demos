@@ -1,0 +1,65 @@
+{
+  "total": 115956,
+  "chunks": [
+    {
+      "file": "chunk-01.json",
+      "count": 10000,
+      "bytes": 7414463
+    },
+    {
+      "file": "chunk-02.json",
+      "count": 10000,
+      "bytes": 7422960
+    },
+    {
+      "file": "chunk-03.json",
+      "count": 10000,
+      "bytes": 7435560
+    },
+    {
+      "file": "chunk-04.json",
+      "count": 10000,
+      "bytes": 7397428
+    },
+    {
+      "file": "chunk-05.json",
+      "count": 10000,
+      "bytes": 7389536
+    },
+    {
+      "file": "chunk-06.json",
+      "count": 10000,
+      "bytes": 7397565
+    },
+    {
+      "file": "chunk-07.json",
+      "count": 10000,
+      "bytes": 7403425
+    },
+    {
+      "file": "chunk-08.json",
+      "count": 10000,
+      "bytes": 7440201
+    },
+    {
+      "file": "chunk-09.json",
+      "count": 10000,
+      "bytes": 7439228
+    },
+    {
+      "file": "chunk-10.json",
+      "count": 10000,
+      "bytes": 7419595
+    },
+    {
+      "file": "chunk-11.json",
+      "count": 10000,
+      "bytes": 7425691
+    },
+    {
+      "file": "chunk-12.json",
+      "count": 5956,
+      "bytes": 4407447
+    }
+  ]
+}
