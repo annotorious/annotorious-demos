@@ -15,6 +15,7 @@
     "@annotorious/core": "file:../../annotorious/packages/annotorious-core",
     "@annotorious/core-image": "file:../../annotorious/packages/annotorious-core-image",
     "@annotorious/openseadragon": "file:../../annotorious/packages/annotorious-image-openseadragon",
+    "@annotorious/plugin-broadcast-sync": "file:../../annotorious/packages/plugin-broadcast-sync",
     "@fontsource/cormorant": "^5.3.1",
     "@fontsource/jost": "^5.3.1",
     "openseadragon": "^6.1.1"

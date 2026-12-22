@@ -1,6 +1,7 @@
 import OpenSeadragon from 'openseadragon';
 import { Origin, type DrawingStyle } from '@annotorious/core';
 import { createOpenSeadragonAnnotator } from '@annotorious/openseadragon';
+import { mountBroadcastSync } from '@annotorious/plugin-broadcast-sync';
 import type { RuntimeImageAnnotation } from '@annotorious/core-image';
 import { loadDataset } from './load-dataset';
 import { getScreenBounds, getTranscription, placeTooltip } from './place-label';
@@ -514,6 +515,11 @@ const start = async () => {
 
     totalCount = manifest.total;
     countTo(manifest.total);
+
+    // Live sync of edits across tabs and windows. Mounted after loading, so 
+    // the snapshot from already-open tabs lands on top of the original data, 
+    // and their edits win.
+    mountBroadcastSync(annotator, { channel: 'annotorious-demo-map-labels' });
 
     await counted();
     await wait(400);
