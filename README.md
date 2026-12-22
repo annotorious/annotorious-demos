@@ -2,8 +2,7 @@
 
 Live demos for [Annotorious](https://github.com/annotorious/annotorious) 4, the JavaScript framework for building image annotation apps.
 
-> [!WARNING]
-> Annotorious 4 is a work in progress.
+** Annotorious 4 is a work in progress **
 
 ## Demos
 
