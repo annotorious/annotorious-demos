@@ -313,15 +313,23 @@ body.revealed::after {
 }
 
 #caption .source {
-  margin: 0 4px;
-  font-size: 24px;
-  letter-spacing: 0.01em;
+  font-style: normal;
+  font-weight: 400;
+  font-family: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
+  font-size: 17px;
+  margin: 0 6px;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+}
+
+#caption .source span {
+  display: block;
 }
 
 #caption a {
   pointer-events: auto;
   text-decoration: none;
-}
+} 
 
 #caption a:hover {
   text-decoration: underline;
@@ -333,7 +341,7 @@ body.revealed::after {
 @media (max-width: 640px) {
   #caption { left: 18px; bottom: 16px; max-width: calc(100vw - 36px); }
   #caption h1 { font-size: 30px; margin-bottom: 6px; }
-  #caption .source { font-size: 16px; }
+  #caption .source { font-size: 15px; }
   #hint { font-size: 19px; }
 }
 
