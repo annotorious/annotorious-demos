@@ -9,7 +9,7 @@
     "start": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "data": "npm run convert-dataset --workspace=@annotorious/plugin-broadcast-sync -- --out ../demo-rumsey/public/data"
+    "convert-dataset": "node --conditions=browser scripts/convert-dataset.mjs"
   },
   "dependencies": {
     "@annotorious/core": "file:../../annotorious/packages/annotorious-core",
