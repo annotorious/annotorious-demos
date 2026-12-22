@@ -341,7 +341,7 @@ body.revealed::after {
 @media (max-width: 640px) {
   #caption { left: 18px; bottom: 16px; max-width: calc(100vw - 36px); }
   #caption h1 { font-size: 30px; margin-bottom: 6px; }
-  #caption .source { font-size: 15px; }
+  #caption .source { font-size: 14px; }
   #hint { font-size: 19px; }
 }
 
